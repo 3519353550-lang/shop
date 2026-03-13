@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package user;
+option go_package="./user";
+
+service User {
+  rpc AddShop(AddShopReq) returns(AddShopResp);
+  rpc AddOrder(AddOrderReq) returns(AddOrderResp);
+}
+message GoodsLists {
+  int64 productId = 1;
+  int64 quantity =2;
+
+}
+message AddOrderReq {
+  int64 userId = 1;
+  repeated GoodsLists goodsList = 2;
+}
+
+message AddOrderResp {
+  string payUrl = 1;
+  float totalAmount = 2;
+  string orderSn = 3;
+}
+
+message AddShopReq {
+  int64 productId = 1;
+  int64 sock = 2;
+}
+
+message AddShopResp {
+  bool success = 1;
+}

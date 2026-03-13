@@ -1,0 +1,28 @@
+syntax = "v1"
+
+info (
+	author: "sijiashuai"
+	email:  "3519353550@qq.com"
+)
+
+type goods {
+	productId int64 `json:"productId"`
+	quantity  int64 `json:"quantity"`
+}
+
+type AddOrderRequest {
+	goodList []goods `json:"goodList"`
+	userId   int64   `json:"userId"`
+}
+
+type response {
+	code int64       `json:"code"`
+	msg  string      `json:"msg"`
+	data interface{} `json:"data"`
+}
+
+service api {
+	@handler AddOrder // TODO: set handler name and delete this comment
+	post /add/order (AddOrderRequest) returns (response)
+}
+
